@@ -1,3 +1,16 @@
+# [3.5.0](https://github.com/mri-Qbox-Brasil/ox_inventory-source/compare/v3.4.0...v3.5.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* **build:** @types/node 20 pro vite 8 instalar na CI ([12d7ddf](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/12d7ddf164483e9fd5393f39ce639c46598df34b))
+
+
+### Features
+
+* **imagens:** imagens dos itens da MRI saem daqui e passam a vir do mri_Qbox ([e0a0298](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/e0a0298b80a3169dc7efae79ac106b352614bc19))
+* **imagens:** web/images igual ao original, fotos nossas de item e arma vêm do mri_Qbox ([437f921](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/437f9212230cd050811c65f8a334a080712b0a13))
+
 # [3.4.0](https://github.com/mri-Qbox-Brasil/ox_inventory-source/compare/v3.3.0...v3.4.0) (2026-10-27)
 
 

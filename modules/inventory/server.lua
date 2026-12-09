@@ -1,7 +1,6 @@
 if not lib then return end
 
 local Inventory = {}
-local db = require 'modules.mysql.server'
 
 ---@type table<any, OxInventory>
 local Inventories = {}
@@ -260,7 +259,7 @@ exports('GetInventory', getInventory)
 ---@return (string|number)[] | OxInventory[]
 function Inventory.GetInventories(invType, detailed)
 	if type(invType) ~= 'string' then
-		error(('expected invType to be a string (received %s)'):format(type(invType)))
+		return error(('expected invType to be a string (received %s)'):format(type(invType)))
 	end
 
 	local returnData = {}
@@ -2702,7 +2701,7 @@ end)
 lib.callback.register('ox_inventory:removeAmmoFromWeapon', function(source, slot)
 	local inventory = Inventory(source)
 
-	if not inventory or inventory.usingItem then return end
+	if not inventory then return end
 
 	local slotData = inventory.items[slot]
 

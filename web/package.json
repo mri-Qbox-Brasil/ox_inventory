@@ -1,18 +1,18 @@
 {
   "name": "ox_inventory",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "homepage": "web/build",
   "private": true,
   "dependencies": {
     "@floating-ui/react": "^0.25.4",
     "@mriqbox/ui-kit": "^4.31.0",
     "@types/lodash": "^4.17.1",
-    "@types/node": "^18.19.33",
+    "@types/node": "^20.19.0",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.0",
     "@types/react-transition-group": "^4.4.10",
-    "@vitejs/plugin-react": "^6.1.2",
-    "lodash": "^4.18.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "lodash": "^4.17.21",
     "react": "^18.3.1",
     "react-dnd": "^16.0.1",
     "react-dnd-touch-backend": "^16.0.1",
@@ -60,6 +60,6 @@
     "prettier": "^2.8.8",
     "tailwindcss": "^3.4.19",
     "typescript": "^4.9.5",
-    "vite": "^8.3.4"
+    "vite": "^8.4.1"
   }
 }

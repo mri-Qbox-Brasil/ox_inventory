@@ -54,7 +54,7 @@ const InventorySlot: React.ForwardRefRenderFunction<HTMLDivElement, SlotProps> =
                 name: item.name,
                 slot: item.slot,
               },
-              image: item?.name && `url(${getItemUrl(item)})`,
+              image: item?.name && `url(${getItemUrl(item) || 'none'}`,
             }
           : null;
       },

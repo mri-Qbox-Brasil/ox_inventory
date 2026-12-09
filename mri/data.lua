@@ -123,7 +123,7 @@ else
 end
 
 -- MRI defaults shipped by mri_Qbox (base/<catalog>.lua): each entry replaces the file's, false removes it
-local LAYERS = { items = true, shops = true }
+local LAYERS = { items = true, shops = true, images = true }
 local LAYER_FILE = 'resources/modules/inventory/base/%s.lua'
 local loadChunk = load
 local layers = {}
@@ -191,6 +191,31 @@ local function applyLayer(catalog, data)
     return data
 end
 
+local IMAGE_CATALOGS = { items = true, weapons = true }
+local IMAGE_URL = 'nui://mri_Qbox/images/items/%s.png'
+
+-- ours when the entry names no image of its own
+local function setImage(id, entry, names)
+    if not names[id] or type(entry) ~= 'table' or entry.client and entry.client.image then return end
+    entry.client = entry.client or {}
+    entry.client.image = IMAGE_URL:format(id)
+end
+
+---@param catalog string
+---@param data table
+local function applyImages(catalog, data)
+    local names = IMAGE_CATALOGS[catalog] and layer('images')
+    if not names then return data end
+    for id, entry in pairs(data) do
+        if catalog == 'weapons' then
+            for name, weapon in pairs(entry) do setImage(name, weapon, names) end
+        else
+            setImage(id, entry, names)
+        end
+    end
+    return data
+end
+
 if IsDuplicityVersion() then
     exports('MriOriginalFile', isOriginal)
 end
@@ -203,7 +228,7 @@ rawset(lib, 'load', function(path, env)
     local result = load(path, env)
     local catalog = type(path) == 'string' and path:match('^data%.(%w+)$')
     if catalog and CATALOGS[catalog] and type(result) == 'table' then
-        result = applyCatalog(catalog, applyLayer(catalog, result), edits[catalog])
+        result = applyCatalog(catalog, applyImages(catalog, applyLayer(catalog, result)), edits[catalog])
         live[catalog] = live[catalog] or setmetatable({}, { __mode = 'k' })
         live[catalog][result] = true
     end
@@ -220,5 +245,5 @@ MriInventoryData = {
     apply = applyCatalog,
     ---@param catalog string
     ---@return table fresh file contents with the MRI defaults, without the edits
-    base = function(catalog) return applyLayer(catalog, load(('data.%s'):format(catalog))) end,
+    base = function(catalog) return applyImages(catalog, applyLayer(catalog, load(('data.%s'):format(catalog)))) end,
 }

@@ -53,7 +53,7 @@ O módulo `inventory` do mri_Qbox guarda as edições em `mri_Qbox/data/inventor
   entrada troca a do original inteira e `false` remove; com o arquivo mexido pelo dono, só entram
   as entradas que faltam nele. O export server `MriOriginalFile(catalog)` diz qual dos dois casos
   vale (o editor usa). Sem o arquivo do mri_Qbox, o console acusa e o catálogo sobe só com o original.
-  As imagens dos itens continuam em `web/images` (vários resources usam esse caminho direto).
+  As imagens dos itens da MRI ficam no mri_Qbox (`images/items/`) e o item aponta para elas em `client.image`; `web/images` fica igual ao original. Foto nossa de item ou arma que vem de `data/*.lua` entra pela lista `base/images.lua` do mri_Qbox.
 
 ## Ajustes (convars pelo painel)
 
