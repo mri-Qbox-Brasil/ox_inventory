@@ -298,7 +298,7 @@ Mesmo modelo do `mri_Qspawn`, com uma diferença por causa da GPL:
   arquivos do `.releaseignore`, com `web/build` e `web/images` (as imagens dos
   itens; o `build.sh` da org copia `web/images` quando existe).
 - A numeração é nossa, a partir da **3.0.0** (a base foi a tag `v2.47.9`, a
-  versão do upstream no fork). Não segue a numeração do overextended.
+  versão do upstream no fork; hoje o motor é o `v2.48.3`). Não segue a numeração do overextended.
 - Merges do upstream entram no `-source` (remote `upstream`); o público é
   sobrescrito a cada release, então nada deve ser commitado direto nele.
 - A receita (`mriTxRecipe`) baixa

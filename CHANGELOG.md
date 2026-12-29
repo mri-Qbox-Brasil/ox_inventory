@@ -1,3 +1,23 @@
+# [3.6.0](https://github.com/mri-Qbox-Brasil/ox_inventory-source/compare/v3.5.0...v3.6.0) (2026-12-29)
+
+
+### Bug Fixes
+
+* **bridge/esx:** sync item status effects across ESX versions ([#1980](https://github.com/mri-Qbox-Brasil/ox_inventory-source/issues/1980)) ([73cf2c4](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/73cf2c466a57d89114974f5a6b8c96ab01c4a852))
+* **client/inventory:** missing export for GetSlotIdsWithItem ([#1985](https://github.com/mri-Qbox-Brasil/ox_inventory-source/issues/1985)) ([ca61e6d](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/ca61e6d8c535f579cbb9a2bf567b4ea8697a7550))
+* **modules/bridge:** lua 5.5 compat ([#1987](https://github.com/mri-Qbox-Brasil/ox_inventory-source/issues/1987)) ([e93310a](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/e93310a0df7847d38c39b8a382235cf1d6177e26))
+* prevent using items and unloading weapons while using an item ([0faf14e](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/0faf14e11ae403a61bd2ad0af2bc66285fded192)), closes [#1978](https://github.com/mri-Qbox-Brasil/ox_inventory-source/issues/1978)
+* **server/mysql:** delay schema setup to next tick ([8e5cebb](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/8e5cebba60be259f692bb084b5609a0a35ea5c25)), closes [#1986](https://github.com/mri-Qbox-Brasil/ox_inventory-source/issues/1986)
+* **server:** disallow opening vehicle inventories with raw string id ([ac910ad](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/ac910ada2b05e4b9a653cf0f55e6b49f3a51592d))
+* **web:** avoid requesting 'none' for missing item images ([#1984](https://github.com/mri-Qbox-Brasil/ox_inventory-source/issues/1984)) ([39d4cc7](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/39d4cc7ee7e33e8b5636bb0460a74c69a237899b))
+
+
+### Features
+
+* **client:** Add glovebox seat restriction ([#1964](https://github.com/mri-Qbox-Brasil/ox_inventory-source/issues/1964)) ([b7c938f](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/b7c938f3e9489f66870d5c4c4b2eef337a767285))
+* **mysql:** add setup method for framework integration ([675016d](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/675016d91fd995cf6510851ea88c232dccbe4bd2))
+* **upstream:** motor do ox_inventory 2.48.3 da overextended ([264ce04](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/264ce04adce6b7a920a368bb6593f5c0ea319381))
+
 # [3.5.0](https://github.com/mri-Qbox-Brasil/ox_inventory-source/compare/v3.4.0...v3.5.0) (2026-12-09)
 
 

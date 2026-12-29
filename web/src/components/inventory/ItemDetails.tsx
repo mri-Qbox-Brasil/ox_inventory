@@ -24,7 +24,7 @@ export const ItemHeader: React.FC<{
   large?: boolean;
 }> = ({ item, subtitle, badge, large }) => (
   <div className={`item-header ${large ? 'item-header--large' : ''}`}>
-    <span className="item-header-thumb" style={{ backgroundImage: `url(${getItemUrl(item) || 'none'})` }} />
+    <span className="item-header-thumb" style={{ backgroundImage: `url(${getItemUrl(item)})` }} />
     <div className="item-header-text">
       <span className="item-header-title">{itemLabel(item)}</span>
       {subtitle && <span className="item-header-subtitle">{subtitle}</span>}

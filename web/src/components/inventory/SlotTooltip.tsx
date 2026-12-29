@@ -118,7 +118,7 @@ const SlotTooltip: React.ForwardRefRenderFunction<
                 key={`ingredient-${ingredient.name}`}
                 className={`tooltip-ingredient mri-surface-card ${ingredient.has ? 'tooltip-ingredient--ok' : 'tooltip-ingredient--missing'}`}
               >
-                <img src={getItemUrl(ingredient.name) || 'none'} alt="" />
+                <img src={getItemUrl(ingredient.name)} alt="" />
                 <span className="tooltip-ingredient-label">{ingredient.label}</span>
                 <span className="tooltip-ingredient-amount">{ingredient.amount}</span>
                 {ingredient.has ? <CheckIcon /> : <CrossIcon />}

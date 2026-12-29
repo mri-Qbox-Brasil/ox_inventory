@@ -1,6 +1,14 @@
 assert(lib.checkDependency('qbx_core', '1.18.1'), 'qbx_core v1.18.1 or higher is required')
 assert(lib.checkDependency('qbx_vehicles', '1.2.0'), 'qbx_vehicles v1.2.0 or higher is required')
+
 local Inventory = require 'modules.inventory.server'
+local db = require 'modules.mysql.server'
+
+db.setup({
+	user = { table = 'players', col = 'citizenid' },
+	vehicle = { table = 'player_vehicles', col = 'id' },
+})
+
 local QBX = exports.qbx_core
 
 AddEventHandler('qbx_core:server:playerLoggedOut', server.playerDropped)
@@ -63,9 +71,9 @@ function server.syncInventory(inv)
     player.Functions.SetPlayerData('items', inv.items)
 
     for account, amount in pairs(accounts) do
-        account = account == 'money' and 'cash' or account
-        if player.Functions.GetMoney(account) ~= amount then
-            player.Functions.SetMoney(account, amount, ('Sync %s with inventory'):format(account))
+        local accountType = account == 'money' and 'cash' or account
+        if player.Functions.GetMoney(accountType) ~= amount then
+            player.Functions.SetMoney(accountType, amount, ('Sync %s with inventory'):format(accountType))
         end
     end
 end
