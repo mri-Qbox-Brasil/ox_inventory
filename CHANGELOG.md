@@ -1,3 +1,10 @@
+## [3.6.1](https://github.com/mri-Qbox-Brasil/ox_inventory-source/compare/v3.6.0...v3.6.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **items:** phone do npwd sai com o sd-phone na cidade mesmo com o data/items.lua editado ([5cbca9d](https://github.com/mri-Qbox-Brasil/ox_inventory-source/commit/5cbca9d13dcf8612f4ede01de486ac0319913a77))
+
 # [3.6.0](https://github.com/mri-Qbox-Brasil/ox_inventory-source/compare/v3.5.0...v3.6.0) (2026-12-29)
 
 

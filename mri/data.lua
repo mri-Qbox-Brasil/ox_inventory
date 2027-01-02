@@ -174,6 +174,31 @@ local function isOriginal(catalog)
     return original[catalog]
 end
 
+local STOCK_PHONE_KEY = 'mri:inventory:dropStockPhone'
+-- decided on the server: the client may not know every resource yet
+if IsDuplicityVersion() then
+    GlobalState[STOCK_PHONE_KEY] = GetResourceState('sd-phone') ~= 'missing' and GetResourceState('npwd') == 'missing'
+end
+
+local STOCK_PHONE = { label = 'Phone', weight = 190, stack = false, consume = 0 }
+---@type table<string, true> ids removed although the owner edited the file
+local removedStock = {}
+
+-- the upstream npwd phone exactly as shipped: any change by the owner keeps it
+local function isStockPhone(entry)
+    if type(entry) ~= 'table' or type(entry.client) ~= 'table' then return false end
+    for k, v in pairs(STOCK_PHONE) do
+        if entry[k] ~= v then return false end
+    end
+    for k in pairs(entry) do
+        if k ~= 'client' and STOCK_PHONE[k] == nil then return false end
+    end
+    for k in pairs(entry.client) do
+        if k ~= 'add' and k ~= 'remove' then return false end
+    end
+    return entry.client.add ~= nil and entry.client.remove ~= nil
+end
+
 -- untouched file: the MRI entries replace and remove; edited by the owner: they only fill what is missing
 ---@param catalog string
 ---@param data table
@@ -187,6 +212,11 @@ local function applyLayer(catalog, data)
         elseif entry ~= false and data[id] == nil then
             data[id] = copy(entry)
         end
+    end
+    if not replace and catalog == 'items' and entries.phone == false and GlobalState[STOCK_PHONE_KEY]
+        and not (edits.items and edits.items.phone) and isStockPhone(data.phone) then
+        data.phone = nil
+        removedStock.phone = true
     end
     return data
 end
@@ -218,6 +248,7 @@ end
 
 if IsDuplicityVersion() then
     exports('MriOriginalFile', isOriginal)
+    exports('MriRemovedStock', function() return removedStock end)
 end
 
 ---@type table<string, table<table, true>> every table lib.load returned (weak), kept current by mri/live.lua

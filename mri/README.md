@@ -51,7 +51,9 @@ O módulo `inventory` do mri_Qbox guarda as edições em `mri_Qbox/data/inventor
   `mri/data.lua` lê nos dois lados (`LoadResourceFile`) antes das edições. Com o arquivo daqui
   igual ao original (tamanho e FNV-1a em `ORIGINAL`, atualizar ao sincronizar esse arquivo), cada
   entrada troca a do original inteira e `false` remove; com o arquivo mexido pelo dono, só entram
-  as entradas que faltam nele. O export server `MriOriginalFile(catalog)` diz qual dos dois casos
+  as entradas que faltam nele. Exceção: o `phone` do npwd sai mesmo com o arquivo mexido, se estiver
+  igual ao original, sem edição no painel, com o sd-phone na cidade e sem o npwd (o export server
+  `MriRemovedStock()` diz o que saiu assim). O export server `MriOriginalFile(catalog)` diz qual dos dois casos
   vale (o editor usa). Sem o arquivo do mri_Qbox, o console acusa e o catálogo sobe só com o original.
   As imagens dos itens da MRI ficam no mri_Qbox (`images/items/`) e o item aponta para elas em `client.image`; `web/images` fica igual ao original. Foto nossa de item ou arma que vem de `data/*.lua` entra pela lista `base/images.lua` do mri_Qbox.
 
